@@ -80,7 +80,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <a class="hdr__logo" href="#top" aria-label="Sunstate Family Practice and Skin Cancer Clinic, back to top">
       <img src="/skin-cancer-check/assets/img/logo.webp" alt="Sunstate Family Practice &amp; Skin Cancer Clinic" width="1900" height="868">
     </a>
-    <a class="btn btn--green hdr__booknow" href="https://www.hotdoc.com.au/medical-centres/victoria-point-QLD-4165/sunstate-family-practice/doctors" target="_blank" rel="noopener">Book now</a>
+    <button class="btn btn--green hdr__booknow" type="button" data-book-open aria-haspopup="dialog">Book now</button>
 
     <nav class="hdr__nav" id="site-nav" aria-label="Page sections">
       <ul>
@@ -93,7 +93,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <li><a href="#contact">Contact Us</a></li>
       </ul>
       <div class="hdr__nav-cta">
-        <a class="btn btn--green" href="https://www.hotdoc.com.au/medical-centres/victoria-point-QLD-4165/sunstate-family-practice/doctors" target="_blank" rel="noopener">Book appointment</a>
+        <button class="btn btn--green" type="button" data-book-open aria-haspopup="dialog">Book appointment</button>
         <a class="hdr__nav-phone" href="tel:+61732077744">Call (07) 3207 7744</a>
       </div>
     </nav>
@@ -102,7 +102,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <span class="hdr__phone-label">Call us now</span>
       <span class="hdr__phone-num">(07) 3207 7744</span>
     </a>
-    <a class="btn btn--green hdr__book" href="https://www.hotdoc.com.au/medical-centres/victoria-point-QLD-4165/sunstate-family-practice/doctors" target="_blank" rel="noopener">Book appointment</a>
+    <button class="btn btn--green hdr__book" type="button" data-book-open aria-haspopup="dialog">Book appointment</button>
 
     <div class="hdr__icons">
       <a class="icon-btn" href="tel:+61732077744" aria-label="Call (07) 3207 7744">
@@ -141,7 +141,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <li>No referral needed, book online in minutes</li>
       </ul>
       <div class="hero__actions">
-        <a class="btn btn--green btn--lg" href="https://www.hotdoc.com.au/medical-centres/victoria-point-QLD-4165/sunstate-family-practice/doctors" target="_blank" rel="noopener">Book your skin check</a>
+        <button class="btn btn--green btn--lg" type="button" data-book-open aria-haspopup="dialog">Book your skin check</button>
         <a class="hero__link" href="#contact">Contact Us</a>
       </div>
     </div>
@@ -232,7 +232,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
       <div class="services__foot">
         <p>Not sure which to choose? Book a skin check and your GP will tell you whether mapping suits your situation.</p>
-        <a class="btn btn--plum" href="https://www.hotdoc.com.au/medical-centres/victoria-point-QLD-4165/sunstate-family-practice/doctors" target="_blank" rel="noopener">Book online</a>
+        <button class="btn btn--plum" type="button" data-book-open aria-haspopup="dialog">Book online</button>
       </div>
     </div>
   </div>
@@ -304,7 +304,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <img src="/skin-cancer-check/assets/img/ai-body-map.webp" alt="" data-step-img="4">
         <img src="/skin-cancer-check/assets/img/gp-reviewing-images.webp" alt="" data-step-img="5">
       </div>
-      <a class="btn btn--green" href="https://www.hotdoc.com.au/medical-centres/victoria-point-QLD-4165/sunstate-family-practice/doctors" target="_blank" rel="noopener">Book Total Body Mapping</a>
+      <button class="btn btn--green" type="button" data-book-open aria-haspopup="dialog">Book Total Body Mapping</button>
     </div>
 
     <ol class="steps">
@@ -614,7 +614,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <h2 id="final-title" class="h2">Start your skin’s baseline this year</h2>
       <p>Book a skin check or Total Body Mapping online, or call our friendly reception team.</p>
       <div class="final__actions">
-        <a class="btn btn--green btn--lg" href="https://www.hotdoc.com.au/medical-centres/victoria-point-QLD-4165/sunstate-family-practice/doctors" target="_blank" rel="noopener">Book appointment</a>
+        <button class="btn btn--green btn--lg" type="button" data-book-open aria-haspopup="dialog">Book appointment</button>
         <a class="btn btn--ghost btn--lg" href="tel:+61732077744">Call (07) 3207 7744</a>
       </div>
       <div class="final__info">
@@ -725,6 +725,33 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="lightbox__frame" data-lightbox-frame></div>
   </div>
 </div>
+
+<div class="booking" data-booking hidden>
+  <div class="booking__backdrop" data-booking-close></div>
+  <div class="booking__dialog" role="dialog" aria-modal="true" aria-labelledby="booking-title">
+    <div class="booking__head">
+      <h2 id="booking-title" class="booking__title">Book an appointment</h2>
+      <button class="booking__close" type="button" data-booking-close aria-label="Close booking">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.4 5L5 6.4 10.6 12 5 17.6 6.4 19l5.6-5.6 5.6 5.6 1.4-1.4-5.6-5.6L19 6.4 17.6 5 12 10.6z"/></svg>
+      </button>
+    </div>
+    <div class="booking__body">
+      <iframe src="https://www.hotdoc.com.au/medical-centres/victoria-point-QLD-4165/sunstate-family-practice/doctors?wp=w_iframe" data-hotdoc-widget="iframe" width="100%" height="800" frameBorder="0" allow="payment" title="Book an appointment at Sunstate Family Practice"></iframe>
+    </div>
+  </div>
+</div>
+<script async src="https://cdn.hotdoc.com.au/static/assets/js/hotdoc-widgets.min.js" charset="utf-8"></script>
+<script>
+window.addEventListener("hotdocConversion", function (e) {
+  var detail = e.detail || {};
+  if (detail.code !== "patient-books-appointment") return;
+  window.dataLayer = window.dataLayer || [];
+  window.dataLayer.push({
+    event: "HotDoc",
+    gaEventAction: "patient-books-appointment"
+  });
+}, false);
+</script>
 
 <script src="/skin-cancer-check/assets/main.js" defer></script>
 </body>

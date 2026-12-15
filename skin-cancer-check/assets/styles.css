@@ -777,6 +777,30 @@ body.has-lightbox { overflow: hidden; }
 .contact__embed { background: #fff; border-radius: var(--r-xl); overflow: hidden; box-shadow: var(--sh-3); line-height: 0; padding: 40px; }
 .contact__embed iframe { display: block; width: 100%; min-height: 0; }
 
+
+/* ---------- Booking popup (HotDoc widget) ---------- */
+.booking { position: fixed; inset: 0; z-index: 310; display: grid; place-items: center; padding: 24px; }
+.booking[hidden] { display: none; }
+.booking__backdrop { position: absolute; inset: 0; background: rgba(20, 8, 19, .88); backdrop-filter: blur(6px); animation: fadeIn .25s ease; }
+.booking__dialog {
+  position: relative; width: min(960px, 100%); max-height: calc(100vh - 48px); max-height: calc(100dvh - 48px);
+  display: flex; flex-direction: column; background: #fff; border-radius: var(--r-lg); overflow: hidden;
+  box-shadow: var(--sh-3); animation: lbIn .35s cubic-bezier(.2,.8,.2,1);
+}
+.booking__head { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 16px 14px 24px; border-bottom: 1px solid var(--line); }
+.booking__title { font-size: 1.25rem; font-weight: 800; color: var(--plum); }
+.booking__close { flex: none; width: 44px; height: 44px; border-radius: 50%; border: 0; background: var(--mist); color: var(--plum); display: grid; place-items: center; }
+.booking__close:hover { background: var(--lilac); }
+.booking__close svg { width: 22px; height: 22px; fill: currentColor; }
+.booking__body { flex: 1 1 auto; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+.booking__body iframe { display: block; width: 100%; border: 0; }
+body.has-booking { overflow: hidden; }
+@media (max-width: 640px) {
+  .booking { padding: 0; }
+  .booking__dialog { width: 100%; height: 100%; max-height: none; border-radius: 0; }
+  .booking__head { padding: 10px 12px 10px 16px; }
+}
+
 /* ---------- Reduced motion ---------- */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

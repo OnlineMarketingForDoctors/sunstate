@@ -23,7 +23,7 @@
     nav.classList.toggle('is-open', open);
   }
   burger.addEventListener('click', function () { setMenu(burger.getAttribute('aria-expanded') !== 'true'); });
-  nav.addEventListener('click', function (e) { if (e.target.closest('a')) setMenu(false); });
+  nav.addEventListener('click', function (e) { if (e.target.closest('a, button')) setMenu(false); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setMenu(false); });
 
   /* current section highlight in nav */
@@ -323,26 +323,56 @@
     });
   }
 
-  /* ---------- HotDoc booking click tracking ----------
-     Pushes a GTM dataLayer event for every click on a HotDoc booking link,
-     with where on the page it was clicked. Bookings finish on hotdoc.com.au,
-     so this is the last step the site itself can see. */
+  /* ---------- HotDoc booking popup + click tracking ----------
+     Every "Book" button carries data-book-open. One click listener pushes
+     the hotdoc_booking_click event for GTM and opens the booking popup,
+     which holds the HotDoc widget so visitors stay on this page. */
+  var booking = document.querySelector('[data-booking]');
+  var bookingClose = booking && booking.querySelector('.booking__close');
+  var bookingOpener = null;
+  var openBooking = function (opener) {
+    if (!booking) return;
+    bookingOpener = opener;
+    booking.hidden = false;
+    document.body.classList.add('has-booking');
+    bookingClose.focus();
+  };
+  var closeBooking = function () {
+    if (!booking || booking.hidden) return;
+    booking.hidden = true;
+    document.body.classList.remove('has-booking');
+    if (bookingOpener) bookingOpener.focus();
+  };
   document.addEventListener('click', function (e) {
-    var a = e.target.closest && e.target.closest('a[href*="hotdoc.com.au"]');
-    if (!a) return;
-    var where = a.closest('.hdr__nav') ? 'menu' : a.closest('header') ? 'header' : (function () {
-      var s = a.closest('section, footer');
+    var btn = e.target.closest && e.target.closest('[data-book-open]');
+    if (!btn) return;
+    var where = btn.closest('.hdr__nav') ? 'menu' : btn.closest('header') ? 'header' : (function () {
+      var s = btn.closest('section, footer');
       return s ? (s.id || s.className.split(' ')[0]) : 'page';
     })();
     window.dataLayer = window.dataLayer || [];
     window.dataLayer.push({
       event: 'hotdoc_booking_click',
       cta_location: where,
-      cta_text: a.textContent.replace(/\s+/g, ' ').trim(),
-      link_url: a.href,
+      cta_text: btn.textContent.replace(/\s+/g, ' ').trim(),
       page_path: location.pathname
     });
+    openBooking(btn);
   });
+  if (booking) {
+    booking.querySelectorAll('[data-booking-close]').forEach(function (el) { el.addEventListener('click', closeBooking); });
+    document.addEventListener('keydown', function (e) {
+      if (booking.hidden) return;
+      if (e.key === 'Escape') { closeBooking(); return; }
+      if (e.key === 'Tab') {
+        /* keep focus inside the popup: close button and widget */
+        var items = [bookingClose, booking.querySelector('iframe')];
+        var idx = items.indexOf(document.activeElement);
+        e.preventDefault();
+        items[(idx + (e.shiftKey ? items.length - 1 : 1)) % items.length].focus();
+      }
+    });
+  }
 
   /* ---------- Year ---------- */
   var yr = document.querySelector('[data-year]');
